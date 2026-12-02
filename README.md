@@ -35,6 +35,22 @@ With `prefers-reduced-motion`, the hero shows the settled state immediately and 
 
 Add confirmed App Store and Google Play URLs and official merchant and contact details when available. The site currently uses navigation links rather than placeholder download or contact links.
 
+## Deployment
+
+GitHub Actions builds the site on pushes to `main` and publishes `dist` to GitHub Pages. Set the Pages source to GitHub Actions and the custom domain to `chappi.store`; enable HTTPS after GitHub issues the certificate. For custom Actions deployments, GitHub uses the domain configured in Pages settings, not the `CNAME` file.
+
+At the DNS provider, configure these records and remove conflicting parking records for the same hostnames. Keep unrelated records such as email records.
+
+| Type | Host | Value |
+| --- | --- | --- |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | chappi-rewards.github.io |
+
+Optional IPv6 AAAA records for `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, and `2606:50c0:8003::153`. Avoid wildcard DNS records. Verify the domain with GitHub to protect against takeover. DNS changes and certificate issuance can take time.
+
 ## History
 
 This repository previously held only a starter and the UMIP concept README, now kept at `docs/umip-concept.md`. The unused `stellar-sdk`, `axios`, `react-router-dom` and `lucide-react` dependencies were removed.
