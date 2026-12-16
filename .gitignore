@@ -26,3 +26,6 @@ dist-ssr
 
 # TypeScript build caches
 *.tsbuildinfo
+
+# The shopper app build keeps its fonts under a folder named node_modules.
+!public/app/**/node_modules/
