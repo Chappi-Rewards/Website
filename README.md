@@ -54,3 +54,22 @@ Optional IPv6 AAAA records for `@`: `2606:50c0:8000::153`, `2606:50c0:8001::153`
 ## History
 
 This repository previously held only a starter and the UMIP concept README, now kept at `docs/umip-concept.md`. The unused `stellar-sdk`, `axios`, `react-router-dom` and `lucide-react` dependencies were removed.
+
+## Download page
+
+`/download/` lets people install Chappi before it reaches Google Play and the App Store: the
+Android app as a file, and the web app for iPhone. It reads `public/downloads.json`:
+
+```json
+{
+  "android": { "version": "1.0.0", "url": "https://...apk", "sha256": "...", "sizeBytes": 0, "playStoreUrl": null },
+  "web": { "url": "/app/" }
+}
+```
+
+Either entry stays `null` until it is ready, and the page says it opens soon. The Chappi
+platform repository writes the Android entry with `apps/shopper-app/scripts/apk-manifest.mjs`
+and builds the web app into `public/app/`; its shopper app README has the release steps. The
+Android app reads the same file to offer updates. The home page does not link here yet; add
+the link when the first download is published.
+
